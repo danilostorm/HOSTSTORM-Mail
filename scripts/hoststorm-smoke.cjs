@@ -50,7 +50,22 @@ function cleanup(){try{if(child&&child.pid)spawnSync('taskkill',['/PID',String(c
  await window.getByText('HOSTSTORM',{exact:true}).click({timeout:10000});
  await window.getByText(/Digite seu e-mail e a senha da caixa/).waitFor({timeout:15000});
  await window.screenshot({path:path.join(evidence,'onboarding.png')});
- const detected=await window.evaluate(async()=>require(require('path').join(AppEnv.getLoadSettings().resourcePath,'internal_packages/onboarding/lib/hoststorm-discovery.js')).discoverHoststormSettings('qa@hoststorm.net'));
- assert.equal(detected.imap_host,'mail.hoststorm.com.br');assert.equal(detected.smtp_security,'STARTTLS');
+ // Use the debugger protocol directly: the app intentionally forbids window.eval.
+ const session=await window.context().newCDPSession(window);
+ const result=await session.send('Runtime.evaluate',{awaitPromise:true,returnByValue:true,expression:`(async()=>{
+   const {Account}=require('mailspring-exports');
+   const helper=require(require('path').join(AppEnv.getLoadSettings().resourcePath,'internal_packages/onboarding/lib/onboarding-helpers.js'));
+   const account=await helper.expandAccountWithCommonSettings(new Account({name:'HOSTSTORM QA',emailAddress:'qa@hoststorm.net',provider:'hoststorm',settings:{imap_password:'non-authenticating-test-value'}}));
+   const s=account.settings;
+   return {imap_host:s.imap_host,imap_port:s.imap_port,imap_username:s.imap_username,imap_security:s.imap_security,smtp_host:s.smtp_host,smtp_port:s.smtp_port,smtp_security:s.smtp_security,smtp_verification:s.smtp_verification,passwordPreserved:s.smtp_password===s.imap_password};
+ })()`});
+ assert.ok(!result.exceptionDetails,JSON.stringify(result.exceptionDetails));
+ const detected=result.result.value;
+ assert.equal(detected.imap_host,'mail.hoststorm.com.br');assert.equal(detected.imap_port,993);
+ assert.equal(detected.imap_username,'qa@hoststorm.net');assert.equal(detected.imap_security,'SSL / TLS');
+ assert.equal(detected.smtp_host,'mail.hoststorm.com.br');assert.equal(detected.smtp_port,587);
+ assert.equal(detected.smtp_security,'STARTTLS');assert.equal(detected.smtp_verification,'login');
+ assert.equal(detected.passwordPreserved,true);
+ fs.writeFileSync(path.join(evidence,'discovery.json'),JSON.stringify(detected,null,2));
  console.log('Packaged Windows app, provider form and live detection verified; no message sent.');
 })().then(()=>{clearTimeout(watchdog);cleanup();process.exit(0)}).catch(e=>{console.error(e);clearTimeout(watchdog);cleanup();process.exit(1)});
