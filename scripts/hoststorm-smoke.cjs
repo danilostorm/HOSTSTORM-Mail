@@ -9,17 +9,23 @@ function cleanup(){try{if(child&&child.pid)spawnSync('taskkill',['/PID',String(c
  const exe=path.join(cwd,'app/dist/HOSTSTORM-Mail-win32-x64/HOSTSTORM-Mail.exe');
  const state=path.join(process.env.RUNNER_TEMP||cwd,'hoststorm-mail-smoke');
  child=spawn(exe,['--remote-debugging-port=9333','--config-dir-path',state,'--disable-gpu','--enable-logging=stderr'],{cwd,stdio:['ignore','pipe','pipe']});
+ let debugOutput='';
+ child.stderr.on('data',data=>{debugOutput=(debugOutput+data.toString()).slice(-24000)});
  child.stdout.pipe(log,{end:false});child.stderr.pipe(log,{end:false});
  child.on('exit',(code,signal)=>console.log('App exit',code,signal));
  child.on('error',err=>console.error('App spawn error',err));
  const until=Date.now()+90000;
- let connected=false;
+ let debugSocket;
  while(Date.now()<until){
-  try{const r=await fetch('http://127.0.0.1:9333/json/version',{signal:AbortSignal.timeout(1500)});if(r.ok){connected=true;break}}catch(_){}
+  const match=debugOutput.match(/DevTools listening on (ws:\/\/127\.0\.0\.1:9333\/devtools\/browser\/[^\s]+)/);
+  if(match){debugSocket=match[1];break}
+  if(child.exitCode!==null)throw Error('Application exited before debugger became ready: '+child.exitCode);
   await new Promise(resolve=>setTimeout(resolve,500));
  }
- assert.ok(connected,'Electron did not expose its local debug port; see application.log');
- browser=await chromium.connectOverCDP('http://127.0.0.1:9333',{timeout:15000});
+ assert.ok(debugSocket,'Electron did not report its debugger; see application.log');
+ console.log('Connecting directly to Electron debugger');
+ browser=await chromium.connectOverCDP(debugSocket,{timeout:20000});
+ console.log('Connected to Electron debugger');
  let window;const ready=Date.now()+45000;
  while(Date.now()<ready&&!window){
   for(const context of browser.contexts())for(const p of context.pages()){
