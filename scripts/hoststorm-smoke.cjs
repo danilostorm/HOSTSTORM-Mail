@@ -8,6 +8,13 @@ function cleanup(){try{if(child&&child.pid)spawnSync('taskkill',['/PID',String(c
 (async()=>{
  const exe=path.join(cwd,'app/dist/HOSTSTORM-Mail-win32-x64/HOSTSTORM-Mail.exe');
  const state=path.join(process.env.RUNNER_TEMP||cwd,'hoststorm-mail-smoke');
+ const resourceDirectories=['app','app.asar.unpacked'].map(name=>path.join(path.dirname(exe),'resources',name));
+ const engine=resourceDirectories.map(dir=>path.join(dir,'mailspring-sync.exe')).find(file=>fs.existsSync(file));
+ assert.ok(engine,'Packaged Mailspring sync component is missing');
+ const probeState=state+'-engine-check';fs.mkdirSync(probeState,{recursive:true});
+ const probe=spawnSync(engine,['--mode','migrate'],{env:{...process.env,CONFIG_DIR_PATH:probeState},encoding:'utf8',timeout:20000});
+ fs.writeFileSync(path.join(evidence,'native-engine.json'),JSON.stringify({status:probe.status,error:String(probe.error||''),stdout:probe.stdout,stderr:probe.stderr},null,2));
+ assert.equal(probe.status,0,'Native database migration failed; see native-engine.json');
  child=spawn(exe,['--remote-debugging-port=9333','--config-dir-path',state,'--disable-gpu','--enable-logging=stderr'],{cwd,stdio:['ignore','pipe','pipe']});
  let debugOutput='';
  child.stderr.on('data',data=>{debugOutput=(debugOutput+data.toString()).slice(-24000)});

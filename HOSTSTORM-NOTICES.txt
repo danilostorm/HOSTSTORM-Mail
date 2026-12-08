@@ -5,6 +5,9 @@ Source of this version, including build scripts:
 https://github.com/danilostorm/HOSTSTORM-Mail/tree/hoststorm-mail
 
 Mailspring and Mailsync retain their original copyright notices and licenses.
+The unmodified Mailspring-Sync engine is named mailspring-sync.exe internally.
+Corresponding engine source is pinned by this repository's mailsync submodule:
+https://github.com/Foundry376/Mailspring-Sync/tree/5396658b17cf45ec5ab14a62c51527ea894f2c5e
 This derivative is distributed under GNU GPL version 3; see LICENSE.md.
 This application has no warranty. You may copy, modify and redistribute it
 under the terms of that license. This is an independent HOSTSTORM build,

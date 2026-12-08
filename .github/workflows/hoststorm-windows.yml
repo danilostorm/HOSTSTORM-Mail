@@ -35,6 +35,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Package Windows application
         run: npm run build -- --skip-installers
+      - name: Preserve original sync engine component name
+        run: node scripts/hoststorm-engine.cjs app/dist/HOSTSTORM-Mail-win32-x64
       - name: Create Windows installer
         timeout-minutes: 8
         run: node app/build/create-signed-windows-installer.js

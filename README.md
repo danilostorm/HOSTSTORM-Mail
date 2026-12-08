@@ -10,7 +10,19 @@ Os serviços externos e integrações pagos do upstream não são recriados por 
 
 ## Compilar e testar
 
-Use Node 22+, Git e as ferramentas C++ do Visual Studio em uma máquina de desenvolvimento isolada. `npm install`, `node scripts/hoststorm-brand.js`, `node --test hoststorm-tests/discovery.test.js`, `npm run build -- --skip-installers` e `node app/build/create-signed-windows-installer.js`. O script padrão do upstream baixa o Mailsync Windows correspondente ao submódulo fixado e compila os módulos nativos para a versão de Electron indicada no projeto.
+Use Node 22+, Git e as ferramentas C++ do Visual Studio em uma máquina de desenvolvimento isolada. Execute, nesta ordem:
+
+```sh
+npm install
+node scripts/hoststorm-brand.js
+node --test hoststorm-tests/discovery.test.js
+npm run build -- --skip-installers
+node scripts/hoststorm-engine.cjs app/dist/HOSTSTORM-Mail-win32-x64
+node app/build/create-signed-windows-installer.js
+node scripts/hoststorm-smoke.cjs
+```
+
+O script padrão do upstream baixa o Mailsync Windows correspondente ao submódulo fixado e compila os módulos nativos para a versão de Electron indicada no projeto. O motor GPL permanece inalterado e recebe o nome de componente `mailspring-sync.exe`, exigido pela verificação de caminho do upstream; o executável principal continua `HOSTSTORM-Mail.exe`. Para executar o código em desenvolvimento após instalar dependências, rode também `node scripts/hoststorm-engine.cjs app`.
 
 O workflow **HOSTSTORM Mail Windows** compila num runner descartável, com token somente de leitura, sem credenciais da hospedagem. Testa a descoberta e a inicialização real do app empacotado e produz instalador, ZIP portátil, screenshot e hashes SHA-256. O instalador inicial não possui certificado comercial de assinatura de código; uma assinatura válida poderá ser configurada para distribuição posterior. O workflow não publica uma release automaticamente.
 
