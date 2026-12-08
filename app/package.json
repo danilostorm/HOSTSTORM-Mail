@@ -1,14 +1,14 @@
 {
-  "name": "mailspring",
-  "productName": "Mailspring",
-  "desktopName": "Mailspring.desktop",
-  "version": "1.26.2",
+  "name": "hoststorm-mail",
+  "productName": "HOSTSTORM Mail",
+  "desktopName": "HOSTSTORM-Mail.desktop",
+  "version": "1.0.0",
   "repository": {
     "type": "git",
-    "url": "git://github.com/foundry376/mailspring.git"
+    "url": "https://github.com/danilostorm/HOSTSTORM-Mail.git"
   },
   "commitHash": "COMMIT_INSERTED_DURING_PACKAGING",
-  "description": "The best email app for people and teams at work",
+  "description": "Cliente de e-mail HOSTSTORM com descoberta automática segura",
   "license": "GPL-3.0",
   "main": "./src/browser/main.js",
   "dependencies": {
@@ -86,5 +86,6 @@
     "better-sqlite3@12.11.1": true,
     "es5-ext@0.10.64": true,
     "windows-focus-assist@1.4.0": true
-  }
+  },
+  "homepage": "https://hoststorm.com.br"
 }

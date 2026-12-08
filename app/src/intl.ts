@@ -182,7 +182,7 @@ let locale = null;
 export let isRTL = false;
 
 export function initializeLocalization({ configDirPath }) {
-  locale = automaticLocale;
+  locale = 'pt-BR';
 
   // Load the user's language choice if they've explicitly set one in settings
   // Note we can't use our nice Config class becuase the config-schema itself
@@ -218,7 +218,7 @@ export function initializeLocalization({ configDirPath }) {
 
 export function localized(en, ...subs) {
   let i = 0;
-  let translated = localizations[en] || en;
+  let translated = (localizations[en] || en).replace(/\bMailspring\b/g, 'HOSTSTORM Mail');
   if (subs.length) {
     // Support "%@ and %@" OR "%1$@ and %2$@" which allows for param reordering.
     // The translation may contain this format even if the original string does not.
@@ -234,7 +234,7 @@ export function localized(en, ...subs) {
 }
 
 export function localizedReactFragment(en, ...subs) {
-  let translated = localizations[en] || en;
+  let translated = (localizations[en] || en).replace(/\bMailspring\b/g, 'HOSTSTORM Mail');
   if (!subs.length) {
     return translated;
   }

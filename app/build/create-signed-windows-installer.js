@@ -82,18 +82,22 @@ function verifySigningWorks(vendorDirectory) {
 const config = {
   usePackageJson: false,
   outputDirectory: path.join(appDir, 'dist'),
-  appDirectory: path.join(appDir, 'dist', 'mailspring-win32-x64'),
+  appDirectory: path.join(appDir, 'dist', 'HOSTSTORM-Mail-win32-x64'),
   loadingGif: path.join(appDir, 'build', 'resources', 'win', 'loading.gif'),
   iconUrl: 'http://mailspring-builds.s3.amazonaws.com/assets/mailspring-square.ico',
-  description: 'Mailspring',
+  description: 'HOSTSTORM Mail',
   version: version,
-  title: 'Mailspring',
-  authors: 'Foundry 376, LLC',
+  title: 'HOSTSTORM Mail',
+  authors: 'HOSTSTORM; upstream authors: Foundry 376',
   setupIcon: path.join(appDir, 'build', 'resources', 'win', 'mailspring-square.ico'),
-  setupExe: 'MailspringSetup.exe',
-  exe: 'mailspring.exe',
-  name: 'Mailspring',
+  setupExe: 'HOSTSTORM-Mail-Setup.exe',
+  exe: 'HOSTSTORM-Mail.exe',
+  name: 'HOSTSTORMMail',
 };
+
+for (const [source, target] of [['LICENSE.md', 'LICENSE-GPLv3.txt'], ['HOSTSTORM-NOTICES.txt', 'HOSTSTORM-NOTICES.txt']]) {
+  fs.copyFileSync(path.join(appDir, '..', source), path.join(config.appDirectory, target));
+}
 
 if (signWithParams) {
   if (!signToolPath) {

@@ -41,12 +41,12 @@ if (typeof process.setFdLimit === 'function') {
 }
 
 const setupConfigDir = args => {
-  let dirname = 'Mailspring';
+  let dirname = 'HOSTSTORM-Mail';
   if (args.devMode) {
-    dirname = 'Mailspring-dev';
+    dirname = 'HOSTSTORM-Mail-dev';
   }
   if (args.specMode) {
-    dirname = 'Mailspring-spec';
+    dirname = 'HOSTSTORM-Mail-spec';
   }
 
   // Check if a custom config dir was provided via --config-dir-path
@@ -281,7 +281,7 @@ const start = () => {
     // into the Start Menu shortcut. Without this, action/reply notification
     // events are silently dropped (COM server is never registered).
     app.setToastActivatorCLSID('{E6AD16B0-2830-48E7-9DB7-439152FA917B}');
-    app.setAppUserModelId('com.squirrel.mailspring.mailspring');
+    app.setAppUserModelId('com.squirrel.HOSTSTORMMail.HOSTSTORM-Mail');
   }
 
   // Set the app name explicitly for Linux to ensure the system tray icon
@@ -289,7 +289,7 @@ const start = () => {
   // StatusNotifierItem ID on Linux, causing their tray visibility settings
   // to be synchronized. See: https://github.com/electron/electron/issues/40936
   if (process.platform === 'linux') {
-    app.setName('Mailspring');
+    app.setName('HOSTSTORM Mail');
   }
 
 
@@ -309,7 +309,7 @@ const start = () => {
   }
 
   // On Windows, register the AppUserModelId with a display name so notifications
-  // show "Mailspring" instead of "com.squirrel.mailspring.mailspring".
+  // show "Mailspring" instead of "com.squirrel.HOSTSTORMMail.HOSTSTORM-Mail".
   // Also register mailto: protocol handler so Windows knows Mailspring can handle
   // mailto: links (this doesn't make it the default, just registers it as an option).
   // This handles existing installations and ensures registration completes even if

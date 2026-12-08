@@ -140,10 +140,7 @@ class InitialPreferencesOptions extends React.Component<
             ))}
           </select>
           <div style={{ paddingTop: 20 }}>
-            <NewsletterSignup
-              emailAddress={this.props.account.emailAddress}
-              name={this.props.account.name}
-            />
+<span>Suas mensagens ficam no seu computador e no provedor de e-mail escolhido.</span>
           </div>
         </div>
       </div>
@@ -197,11 +194,7 @@ class InitialPreferencesPage extends React.Component<
   }
 
   _onFinished = () => {
-    if (IdentityStore.hasProFeatures()) {
-      require('electron').ipcRenderer.send('account-setup-successful');
-    } else {
-      OnboardingActions.moveToPage('initial-subscription');
-    }
+    require('electron').ipcRenderer.send('account-setup-successful');
   };
 }
 

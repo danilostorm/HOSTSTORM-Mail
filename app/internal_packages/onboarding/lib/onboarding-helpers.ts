@@ -12,6 +12,7 @@ import {
 import MailspringProviderSettings from './mailspring-provider-settings.json';
 import MailcoreProviderSettings from './mailcore-provider-settings.json';
 import dns from 'dns';
+import { discoverHoststormSettings } from './hoststorm-discovery';
 import {
   GMAIL_CLIENT_ID,
   GMAIL_CLIENT_SECRET,
@@ -105,8 +106,17 @@ function applyContainerFolderDefault(populated: Account) {
 
 export async function expandAccountWithCommonSettings(account: Account) {
   const domain = account.emailAddress.split('@').pop().toLowerCase();
-  const mxRecords = await mxRecordsForDomain(domain);
   const populated = account.clone();
+  if (!account.usesOAuth()) {
+    const detected = await discoverHoststormSettings(account.emailAddress);
+    if (detected) {
+      populated.settings = Object.assign(detected, populated.settings, {
+        smtp_password: populated.settings.smtp_password || populated.settings.imap_password,
+      });
+      return populated;
+    }
+  }
+  const mxRecords = await mxRecordsForDomain(domain);
 
   const usernameWithFormat = (format: string) => {
     if (format === 'email') return account.emailAddress;

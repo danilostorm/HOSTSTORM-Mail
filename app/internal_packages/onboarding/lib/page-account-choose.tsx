@@ -25,7 +25,7 @@ export default class AccountChoosePage extends React.Component<{ account?: objec
   render() {
     return (
       <div className="page account-choose">
-        <h2>{localized('Connect an email account')}</h2>
+        <h2>HOSTSTORM Mail</h2><p style={{ color: '#666', marginBottom: 28 }}>Conecte suas contas. Detectamos automaticamente os servidores HOSTSTORM.</p>
         <div className="provider-list">{this._renderProviders()}</div>
       </div>
     );

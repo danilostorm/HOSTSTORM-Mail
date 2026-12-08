@@ -35,10 +35,7 @@ export default class AutoUpdateManager extends EventEmitter {
     this.specMode = specMode;
     this.preferredChannel = preferredChannel;
 
-    this.updateFeedURL();
-    this.config.onDidChange('identity.id', this.updateFeedURL);
-
-    setTimeout(() => this.setupAutoUpdater(), 0);
+    this.state = UnsupportedState; // Never replace this fork with an upstream Mailspring build.
   }
 
   updateFeedURL = () => {
@@ -163,16 +160,11 @@ export default class AutoUpdateManager extends EventEmitter {
   }
 
   check({ hidePopups }: { hidePopups?: boolean } = {}) {
-    this.updateFeedURL();
-    if (!hidePopups) {
-      autoUpdater.once('update-not-available', this.onUpdateNotAvailable);
-      autoUpdater.once('error', this.onUpdateError);
-    }
-    autoUpdater.checkForUpdates();
+    this.setState(UnsupportedState);
   }
 
   install() {
-    autoUpdater.quitAndInstall();
+    if (autoUpdater) autoUpdater.quitAndInstall();
   }
 
   dialogIcon() {

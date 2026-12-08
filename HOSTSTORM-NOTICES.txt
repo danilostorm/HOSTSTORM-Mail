@@ -1,0 +1,17 @@
+HOSTSTORM Mail 1.0.0 — modified version of Mailspring 1.26.2.
+Modifications: HOSTSTORM, 8 December 2026.
+Upstream source: https://github.com/Foundry376/Mailspring/tree/1.26.2
+Source of this version, including build scripts:
+https://github.com/danilostorm/HOSTSTORM-Mail/tree/hoststorm-mail
+
+Mailspring and Mailsync retain their original copyright notices and licenses.
+This derivative is distributed under GNU GPL version 3; see LICENSE.md.
+This application has no warranty. You may copy, modify and redistribute it
+under the terms of that license. This is an independent HOSTSTORM build,
+not a product endorsed by the upstream authors.
+
+Account passwords are kept in the operating system's encrypted storage.
+HOSTSTORM discovery uses DNS MX and, if necessary, sends only the email
+DOMAIN to the public HOSTSTORM configuration endpoint, never a password.
+SMTP uses each mailbox's own password, never the global Brevo key.
+No upstream automatic updates or crash/diagnostic uploads are enabled.

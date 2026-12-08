@@ -1,0 +1,55 @@
+name: HOSTSTORM Mail Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [hoststorm-mail]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 50
+    env:
+      npm_config_audit: 'false'
+      npm_config_fund: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test domain discovery
+        run: node --test hoststorm-tests/discovery.test.js
+      - name: Generate HOSTSTORM icons
+        run: node scripts/hoststorm-brand.js
+      - name: Install build dependencies on disposable runner
+        shell: pwsh
+        run: |
+          git config --global url."https://github.com/".insteadOf ssh://git@github.com/
+          git config --global --add url."https://github.com/".insteadOf git@github.com:
+          npm install --no-audit --progress=false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Package Windows application
+        run: npm run build -- --skip-installers
+      - name: Check packaged application
+        run: node scripts/hoststorm-smoke.cjs
+      - name: Create Windows installer
+        run: node app/build/create-signed-windows-installer.js
+      - name: Add source and license notices
+        shell: pwsh
+        run: |
+          Copy-Item LICENSE.md app/dist/HOSTSTORM-Mail-win32-x64/LICENSE-GPLv3.txt
+          Copy-Item HOSTSTORM-NOTICES.txt app/dist/HOSTSTORM-Mail-win32-x64/HOSTSTORM-NOTICES.txt
+          Compress-Archive -Path app/dist/HOSTSTORM-Mail-win32-x64 -DestinationPath app/dist/HOSTSTORM-Mail-Portable.zip
+          Get-FileHash app/dist/HOSTSTORM-Mail-Setup.exe,app/dist/HOSTSTORM-Mail-Portable.zip -Algorithm SHA256 | Format-List | Out-File app/dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HOSTSTORM-Mail-Windows
+          retention-days: 14
+          path: |
+            app/dist/HOSTSTORM-Mail-Setup.exe
+            app/dist/HOSTSTORM-Mail-Portable.zip
+            app/dist/SHA256SUMS.txt
+            hoststorm-evidence/
