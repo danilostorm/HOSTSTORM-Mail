@@ -84,7 +84,7 @@ const config = {
   outputDirectory: path.join(appDir, 'dist'),
   appDirectory: path.join(appDir, 'dist', 'HOSTSTORM-Mail-win32-x64'),
   loadingGif: path.join(appDir, 'build', 'resources', 'win', 'loading.gif'),
-  iconUrl: 'http://mailspring-builds.s3.amazonaws.com/assets/mailspring-square.ico',
+  iconUrl: 'https://raw.githubusercontent.com/danilostorm/HOSTSTORM-Mail/hoststorm-mail/app/build/resources/win/mailspring-square.ico',
   description: 'HOSTSTORM Mail',
   version: version,
   title: 'HOSTSTORM Mail',

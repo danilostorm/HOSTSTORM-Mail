@@ -21,3 +21,9 @@ test('DNS and HTTP failures preserve normal/manual provider setup',async()=>{
 test('bad email never causes discovery traffic',async()=>{
  for(const email of ['a@b@c.com','a@localhost','a b@example.com','',null])assert.equal(await discoverHoststormSettings(email,{resolveMx:()=>{throw Error('should not resolve')}}),null);
 });
+
+test('names resembling HOSTSTORM do not change another mail provider',async()=>{
+ const options={resolveMx:async()=>[{exchange:'mail.hoststorm.com.br.attacker.test'}],readConfiguration:async()=>null};
+ assert.equal(await discoverHoststormSettings('person@external.test',options),null);
+ const value=config('external.test');value.smtp.security='none';assert.equal(trustedConfiguration(value,'external.test'),false);
+});

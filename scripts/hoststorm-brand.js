@@ -28,3 +28,7 @@ for(const [folder,name] of [['preferences/providers','ic-settings-account-hostst
  for(const [suffix,size] of [['',64],['@1x',64],['@2x',128]])write('app/static/images/'+folder+'/'+name+suffix+'.png',png(size));
 }
 console.log('HOSTSTORM icons generated');
+
+for(const size of [75,150])write('app/build/resources/win/mailspring-'+size+'px.png',png(size));
+const oldManifest=path.join(root,'app/build/resources/win/mailspring.VisualElementsManifest.xml');
+if(fs.existsSync(oldManifest))write('app/build/resources/win/HOSTSTORM-Mail.VisualElementsManifest.xml',fs.readFileSync(oldManifest));

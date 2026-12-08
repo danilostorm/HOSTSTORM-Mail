@@ -1,60 +1,60 @@
 Windows Registry Editor Version 5.00
 
-[{{HKEY_ROOT}}\SOFTWARE\Classes\Mailspring.Url.mailto]
-"FriendlyTypeName"="Mailspring Url"
+[{{HKEY_ROOT}}\SOFTWARE\Classes\HOSTSTORMMail.Url.mailto]
+"FriendlyTypeName"="HOSTSTORMMail Url"
 
-[{{HKEY_ROOT}}\SOFTWARE\Classes\Mailspring.Url.mailto\shell]
+[{{HKEY_ROOT}}\SOFTWARE\Classes\HOSTSTORMMail.Url.mailto\shell]
 
-[{{HKEY_ROOT}}\SOFTWARE\Classes\Mailspring.Url.mailto\shell\open]
+[{{HKEY_ROOT}}\SOFTWARE\Classes\HOSTSTORMMail.Url.mailto\shell\open]
 
-[{{HKEY_ROOT}}\SOFTWARE\Classes\Mailspring.Url.mailto\shell\open\command]
-@="\"{{PATH_TO_ROOT_FOLDER}}\\Update.exe\" --processStart mailspring.exe --process-start-args %1"
+[{{HKEY_ROOT}}\SOFTWARE\Classes\HOSTSTORMMail.Url.mailto\shell\open\command]
+@="\"{{PATH_TO_ROOT_FOLDER}}\\Update.exe\" --processStart HOSTSTORM-Mail.exe --process-start-args %1"
 
 
-[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\Mailspring]
-@="Mailspring"
+[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\HOSTSTORMMail]
+@="HOSTSTORMMail"
 "LocalizedString"="@{{PATH_TO_ROOT_FOLDER}}\\Update.exe,-123"
 
-[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\Mailspring\DefaultIcon]
-@="{{PATH_TO_APP_FOLDER}}\\mailspring.exe,1"
+[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\HOSTSTORMMail\DefaultIcon]
+@="{{PATH_TO_APP_FOLDER}}\\HOSTSTORM-Mail.exe,1"
 
-[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\Mailspring\Capabilities]
-"ApplicationName"="Mailspring"
+[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\HOSTSTORMMail\Capabilities]
+"ApplicationName"="HOSTSTORMMail"
 "ApplicationDescription"="A fast, modern mail client designed to help you boost your productivity."
 
-[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\Mailspring\Capabilities\StartMenu]
-"Mail"="Mailspring"
+[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\HOSTSTORMMail\Capabilities\StartMenu]
+"Mail"="HOSTSTORMMail"
 
-[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\Mailspring\Capabilities\URLAssociations]
-"mailto"="Mailspring.Url.mailto"
+[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\HOSTSTORMMail\Capabilities\URLAssociations]
+"mailto"="HOSTSTORMMail.Url.mailto"
 
-[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\Mailspring\Protocols]
+[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\HOSTSTORMMail\Protocols]
 
-[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\Mailspring\Protocols\mailto]
+[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\HOSTSTORMMail\Protocols\mailto]
 @="URL:MailTo Protocol"
 
-[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\Mailspring\Protocols\mailto\DefaultIcon]
-@="{{PATH_TO_APP_FOLDER}}\\mailspring.exe,1"
+[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\HOSTSTORMMail\Protocols\mailto\DefaultIcon]
+@="{{PATH_TO_APP_FOLDER}}\\HOSTSTORM-Mail.exe,1"
 
-[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\Mailspring\Protocols\mailto\shell]
+[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\HOSTSTORMMail\Protocols\mailto\shell]
 
-[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\Mailspring\Protocols\mailto\shell\open]
+[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\HOSTSTORMMail\Protocols\mailto\shell\open]
 
-[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\Mailspring\Protocols\mailto\shell\open\command]
-@="\"{{PATH_TO_ROOT_FOLDER}}\\Update.exe\" --processStart mailspring.exe --process-start-args %1"
+[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\HOSTSTORMMail\Protocols\mailto\shell\open\command]
+@="\"{{PATH_TO_ROOT_FOLDER}}\\Update.exe\" --processStart HOSTSTORM-Mail.exe --process-start-args %1"
 
-[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\Mailspring\shell]
+[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\HOSTSTORMMail\shell]
 
-[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\Mailspring\shell\open]
+[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\HOSTSTORMMail\shell\open]
 
-[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\Mailspring\shell\open\command]
-@="\"{{PATH_TO_ROOT_FOLDER}}\\Update.exe\" --processStart mailspring.exe"
+[{{HKEY_ROOT}}\SOFTWARE\Clients\Mail\HOSTSTORMMail\shell\open\command]
+@="\"{{PATH_TO_ROOT_FOLDER}}\\Update.exe\" --processStart HOSTSTORM-Mail.exe"
 
 [{{HKEY_ROOT}}\SOFTWARE\RegisteredApplications]
-"Mailspring"="Software\\Clients\\Mail\\Mailspring\\Capabilities"
+"HOSTSTORMMail"="Software\\Clients\\Mail\\HOSTSTORMMail\\Capabilities"
 
 
 [HKEY_CURRENT_USER\SOFTWARE\Classes\Local Settings\Software\Microsoft\Windows\Shell\MuiCache]
-"{{PATH_TO_ROOT_FOLDER}}\\Update.exe"="Mailspring"
-"{{PATH_TO_ROOT_FOLDER}}\\Update.exe.FriendlyAppName"="Mailspring"
-"{{PATH_TO_ROOT_FOLDER}}\\Update.exe.ApplicationCompany"="Mailspring"
+"{{PATH_TO_ROOT_FOLDER}}\\Update.exe"="HOSTSTORMMail"
+"{{PATH_TO_ROOT_FOLDER}}\\Update.exe.FriendlyAppName"="HOSTSTORMMail"
+"{{PATH_TO_ROOT_FOLDER}}\\Update.exe.ApplicationCompany"="HOSTSTORMMail"

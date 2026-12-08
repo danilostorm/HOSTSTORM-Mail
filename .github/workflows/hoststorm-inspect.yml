@@ -1,0 +1,30 @@
+name: HOSTSTORM Inspect Build
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Build run to inspect
+        required: true
+        default: '48069560335'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: HOSTSTORM-Mail-Windows
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: artifact
+      - name: Print application diagnostic
+        run: |
+          find artifact/hoststorm-evidence -type f -maxdepth 2 -printf '%p %s bytes\n'
+          tail -c 24000 artifact/hoststorm-evidence/application.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HOSTSTORM-Mail-Diagnostics
+          path: artifact/hoststorm-evidence/
