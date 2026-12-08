@@ -280,7 +280,7 @@ const start = () => {
     // Must be set before setAppUserModelId so RegisterActivator writes it
     // into the Start Menu shortcut. Without this, action/reply notification
     // events are silently dropped (COM server is never registered).
-    app.setToastActivatorCLSID('{E6AD16B0-2830-48E7-9DB7-439152FA917B}');
+    app.setToastActivatorCLSID('{A7485D8D-73DE-4931-918E-2184A8B33ED1}');
     app.setAppUserModelId('com.squirrel.HOSTSTORMMail.HOSTSTORM-Mail');
   }
 

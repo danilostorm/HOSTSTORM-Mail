@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   push:
     branches: [hoststorm-mail]
+concurrency:
+  group: hoststorm-windows-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -32,11 +35,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Package Windows application
         run: npm run build -- --skip-installers
-      - name: Check packaged application
-        run: node scripts/hoststorm-smoke.cjs
       - name: Create Windows installer
         run: node app/build/create-signed-windows-installer.js
+      - name: Check packaged application
+        timeout-minutes: 4
+        run: node scripts/hoststorm-smoke.cjs
       - name: Add source and license notices
+        if: always()
         shell: pwsh
         run: |
           Copy-Item LICENSE.md app/dist/HOSTSTORM-Mail-win32-x64/LICENSE-GPLv3.txt
