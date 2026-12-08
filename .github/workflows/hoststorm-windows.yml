@@ -37,12 +37,12 @@ jobs:
         run: npm run build -- --skip-installers
       - name: Preserve original sync engine component name
         run: node scripts/hoststorm-engine.cjs app/dist/HOSTSTORM-Mail-win32-x64
-      - name: Create Windows installer
-        timeout-minutes: 8
-        run: node app/build/create-signed-windows-installer.js
       - name: Check packaged application
         timeout-minutes: 4
         run: node scripts/hoststorm-smoke.cjs
+      - name: Create Windows installer
+        timeout-minutes: 8
+        run: node app/build/create-signed-windows-installer.js
       - name: Add source and license notices
         if: always()
         shell: pwsh
@@ -50,14 +50,28 @@ jobs:
           Copy-Item LICENSE.md app/dist/HOSTSTORM-Mail-win32-x64/LICENSE-GPLv3.txt
           Copy-Item HOSTSTORM-NOTICES.txt app/dist/HOSTSTORM-Mail-win32-x64/HOSTSTORM-NOTICES.txt
           Compress-Archive -Path app/dist/HOSTSTORM-Mail-win32-x64 -DestinationPath app/dist/HOSTSTORM-Mail-Portable.zip
-          Get-FileHash app/dist/HOSTSTORM-Mail-Setup.exe,app/dist/HOSTSTORM-Mail-Portable.zip -Algorithm SHA256 | Format-List | Out-File app/dist/SHA256SUMS.txt
+          Get-ChildItem app/dist/HOSTSTORM-Mail-Setup.exe,app/dist/HOSTSTORM-Mail-Portable.zip -ErrorAction SilentlyContinue | Get-FileHash -Algorithm SHA256 | Format-List | Out-File app/dist/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: HOSTSTORM-Mail-Windows
+          name: HOSTSTORM-Mail-Evidence
           retention-days: 14
+          path: hoststorm-evidence/
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: HOSTSTORM-Mail-Installer
+          retention-days: 14
+          compression-level: 0
           path: |
             app/dist/HOSTSTORM-Mail-Setup.exe
+            app/dist/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HOSTSTORM-Mail-Portable
+          retention-days: 14
+          compression-level: 0
+          path: |
             app/dist/HOSTSTORM-Mail-Portable.zip
             app/dist/SHA256SUMS.txt
-            hoststorm-evidence/
