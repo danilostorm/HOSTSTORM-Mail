@@ -8,7 +8,18 @@ Mensagens, pastas, contas, pesquisa, composição HTML e anexos usam a implement
 
 Os serviços externos e integrações pagos do upstream não são recriados por esta integração de hospedagem. Os avisos e a licença originais são preservados. Consulte [HOSTSTORM-NOTICES.txt](HOSTSTORM-NOTICES.txt). Atualizações automáticas do Mailspring e envio de diagnósticos aos servidores originais estão desativados, evitando substituir esta edição pelo aplicativo original.
 
-## Compilar e testar
+<a id="compilar-e-testar"></a>
+
+## Como configurar sua conta
+
+1. Feche a versão anterior do aplicativo e execute o instalador da atualização. As contas já cadastradas continuam no mesmo perfil.
+2. Para adicionar uma conta, escolha **HOSTSTORM**, informe seu nome, o endereço de e-mail completo e a senha da caixa.
+3. O aplicativo detecta os servidores automaticamente. Para configuração manual, use `mail.hoststorm.com.br`, IMAP **993 com SSL/TLS** e SMTP **587 com STARTTLS**; o usuário é o endereço completo.
+4. A senha é da caixa de e-mail. O aplicativo não precisa de chaves administrativas nem da chave do Brevo.
+
+A pasta auxiliar antiga aparece como **HOSTSTORM** nesta versão, preservando as mensagens e o caminho que já existem no servidor.
+
+## Desenvolvimento
 
 Use Node 22+, Git e as ferramentas C++ do Visual Studio em uma máquina de desenvolvimento isolada. Execute, nesta ordem:
 
