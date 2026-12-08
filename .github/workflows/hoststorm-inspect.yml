@@ -3,28 +3,55 @@ on:
   workflow_dispatch:
     inputs:
       run_id:
-        description: Build run to inspect
+        description: Existing Windows build to validate
         required: true
-        default: '48069560335'
+        default: '48099708052'
 permissions:
   contents: read
   actions: read
 jobs:
   inspect:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
+    runs-on: windows-2022
+    timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/download-artifact@v4
         with:
           name: HOSTSTORM-Mail-Windows
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
-          path: artifact
-      - name: Print application diagnostic
+      - name: Unpack portable build
+        shell: pwsh
         run: |
-          find artifact/hoststorm-evidence -type f -maxdepth 2 -printf '%p %s bytes\n'
-          tail -c 24000 artifact/hoststorm-evidence/application.log
+          Expand-Archive app/dist/HOSTSTORM-Mail-Portable.zip app/dist
+          $env:NODE_PATH = "$env:RUNNER_TEMP/smoke-tools/node_modules"
+          npm install --prefix "$env:RUNNER_TEMP/smoke-tools" --ignore-scripts --no-audit --no-fund @playwright/test
+          "NODE_PATH=$env:NODE_PATH" >> $env:GITHUB_ENV
+      - name: Probe native database migration
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force hoststorm-evidence | Out-Null
+          $engine = Get-ChildItem app/dist/HOSTSTORM-Mail-win32-x64 -Recurse -Filter mailsync.exe | Select-Object -First 1
+          $engine.FullName | Out-File hoststorm-evidence/engine-path.txt
+          $env:CONFIG_DIR_PATH = "$env:RUNNER_TEMP/native-migration-test"
+          New-Item -ItemType Directory -Force $env:CONFIG_DIR_PATH | Out-Null
+          $env:ENGINE_PATH = $engine.FullName
+          node -e "const c=require('child_process').spawnSync(process.env.ENGINE_PATH,['--mode','migrate'],{timeout:20000,encoding:'utf8'});require('fs').writeFileSync('hoststorm-evidence/engine-probe.txt',JSON.stringify({status:c.status,signal:c.signal,error:String(c.error||''),stdout:c.stdout,stderr:c.stderr},null,2))"
+          Get-Content hoststorm-evidence/engine-probe.txt
+      - name: Validate desktop window
+        run: node scripts/hoststorm-smoke.cjs
+      - name: Print diagnostic
+        if: always()
+        shell: pwsh
+        run: Get-Content hoststorm-evidence/application.log -ErrorAction SilentlyContinue
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: HOSTSTORM-Mail-Diagnostics
-          path: artifact/hoststorm-evidence/
+          name: HOSTSTORM-startup-diagnostic
+          path: hoststorm-evidence/
+          retention-days: 7
