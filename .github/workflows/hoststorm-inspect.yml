@@ -32,12 +32,21 @@ jobs:
           $env:NODE_PATH = "$env:RUNNER_TEMP/smoke-tools/node_modules"
           npm install --prefix "$env:RUNNER_TEMP/smoke-tools" --ignore-scripts --no-audit --no-fund @playwright/test
           "NODE_PATH=$env:NODE_PATH" >> $env:GITHUB_ENV
+      - name: Keep original native component name in existing build
+        shell: pwsh
+        run: |
+          node scripts/hoststorm-engine.cjs app/dist/HOSTSTORM-Mail-win32-x64
+          $file = Get-ChildItem app/dist/HOSTSTORM-Mail-win32-x64 -Recurse -Filter mailsync-process.js | Select-Object -First 1
+          $contents = Get-Content $file.FullName -Raw
+          if (-not $contents.Contains("'mailsync'")) { throw 'Expected compiled engine path not found' }
+          [IO.File]::WriteAllText($file.FullName, $contents.Replace("'mailsync'", "'mailspring-sync'"))
       - name: Probe native database migration
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force hoststorm-evidence | Out-Null
-          $engine = Get-ChildItem app/dist/HOSTSTORM-Mail-win32-x64 -Recurse -Filter mailsync.exe | Select-Object -First 1
+          $engine = Get-ChildItem app/dist/HOSTSTORM-Mail-win32-x64 -Recurse -Filter mailspring-sync.exe | Select-Object -First 1
           $engine.FullName | Out-File hoststorm-evidence/engine-path.txt
+          Write-Output $engine.FullName
           $env:CONFIG_DIR_PATH = "$env:RUNNER_TEMP/native-migration-test"
           New-Item -ItemType Directory -Force $env:CONFIG_DIR_PATH | Out-Null
           $env:ENGINE_PATH = $engine.FullName

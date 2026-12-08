@@ -131,7 +131,8 @@ export class MailsyncProcess extends EventEmitter {
     this.verbose = verbose;
     this.resourcePath = resourcePath;
     this.configDirPath = configDirPath;
-    this.binaryPath = path.join(resourcePath, 'mailsync').replace('app.asar', 'app.asar.unpacked');
+    // Preserve the upstream GPL engine name; its executable path must identify Mailspring.
+    this.binaryPath = path.join(resourcePath, 'mailspring-sync').replace('app.asar', 'app.asar.unpacked');
   }
 
   _showStatusWindow(mode) {
