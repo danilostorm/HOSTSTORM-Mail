@@ -7,6 +7,7 @@ const watchdog=setTimeout(()=>{console.error('HOSTSTORM smoke test exceeded 180s
 function cleanup(){try{if(child&&child.pid)spawnSync('taskkill',['/PID',String(child.pid),'/T','/F'],{stdio:'ignore',timeout:10000})}catch(_){}log.end()}
 (async()=>{
  const exe=path.join(cwd,'app/dist/HOSTSTORM-Mail-win32-x64/HOSTSTORM-Mail.exe');
+ assert.ok(fs.existsSync(path.join(path.dirname(exe),'resources/HOSTSTORM-Mail.ico')),'Dedicated Windows taskbar icon must be packaged');
  const state=path.join(process.env.RUNNER_TEMP||cwd,'hoststorm-mail-smoke');
  const resourceDirectories=['app','app.asar.unpacked'].map(name=>path.join(path.dirname(exe),'resources',name));
  const engine=resourceDirectories.map(dir=>path.join(dir,'mailspring-sync.exe')).find(file=>fs.existsSync(file));
@@ -60,6 +61,7 @@ function cleanup(){try{if(child&&child.pid)spawnSync('taskkill',['/PID',String(c
    const {Folder,MessageStore}=require('mailspring-exports');
    const legacy=new Folder({path:'Mailspring'});
    const currentWindow=require('@electron/remote').getCurrentWindow();
+   const nativeWindowHandle=currentWindow.getNativeWindowHandle().readBigUInt64LE().toString();
    const previousThread=MessageStore._thread;
    let emptyTitle,subjectTitle;
    try {
@@ -67,10 +69,14 @@ function cleanup(){try{if(child&&child.pid)spawnSync('taskkill',['/PID',String(c
      MessageStore._thread={subject:'Assunto de teste'};MessageStore._setWindowTitle();subjectTitle=currentWindow.getTitle();
    } finally {MessageStore._thread=previousThread;MessageStore._setWindowTitle()}
    const icon=require('fs').readFileSync(require('path').join(AppEnv.getLoadSettings().resourcePath,'static/images/mailspring.png'));
-   return {imap_host:s.imap_host,imap_port:s.imap_port,imap_username:s.imap_username,imap_security:s.imap_security,smtp_host:s.smtp_host,smtp_port:s.smtp_port,smtp_security:s.smtp_security,smtp_verification:s.smtp_verification,passwordPreserved:s.smtp_password===s.imap_password,container:s.container_folder,legacyLabel:legacy.displayName,legacyPath:legacy.path,childLabel:new Folder({path:'HOSTSTORM/Projetos'}).displayName,emptyTitle,subjectTitle,iconHash:require('crypto').createHash('sha256').update(icon).digest('hex')};
+   return {nativeWindowHandle,imap_host:s.imap_host,imap_port:s.imap_port,imap_username:s.imap_username,imap_security:s.imap_security,smtp_host:s.smtp_host,smtp_port:s.smtp_port,smtp_security:s.smtp_security,smtp_verification:s.smtp_verification,passwordPreserved:s.smtp_password===s.imap_password,container:s.container_folder,legacyLabel:legacy.displayName,legacyPath:legacy.path,childLabel:new Folder({path:'HOSTSTORM/Projetos'}).displayName,emptyTitle,subjectTitle,iconHash:require('crypto').createHash('sha256').update(icon).digest('hex')};
  })()`});
  assert.ok(!result.exceptionDetails,JSON.stringify(result.exceptionDetails));
  const detected=result.result.value;
+ const taskbar=spawnSync('powershell.exe',['-NoProfile','-File',path.join(cwd,'scripts/hoststorm-taskbar-check.ps1'),'-WindowHandle',detected.nativeWindowHandle,'-EvidenceDirectory',evidence],{encoding:'utf8',timeout:20000});
+ fs.writeFileSync(path.join(evidence,'taskbar-check.log'),(taskbar.stdout||'')+(taskbar.stderr||''));
+ assert.equal(taskbar.status,0,'Native Windows taskbar icon check failed; see taskbar-check.log');
+
  assert.equal(detected.imap_host,'mail.hoststorm.com.br');assert.equal(detected.imap_port,993);
  assert.equal(detected.imap_username,'qa@hoststorm.net');assert.equal(detected.imap_security,'SSL / TLS');
  assert.equal(detected.smtp_host,'mail.hoststorm.com.br');assert.equal(detected.smtp_port,587);
@@ -84,3 +90,4 @@ function cleanup(){try{if(child&&child.pid)spawnSync('taskkill',['/PID',String(c
  fs.writeFileSync(path.join(evidence,'discovery.json'),JSON.stringify(detected,null,2));
  console.log('Packaged Windows app, company logo, window titles, legacy folder alias and live detection verified; no message sent.');
 })().then(()=>{clearTimeout(watchdog);cleanup();process.exit(0)}).catch(e=>{console.error(e);clearTimeout(watchdog);cleanup();process.exit(1)});
+

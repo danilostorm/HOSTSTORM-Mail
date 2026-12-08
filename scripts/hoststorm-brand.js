@@ -23,7 +23,7 @@ function ico(sizes, read) {
   return Buffer.concat([header, ...images]);
 }
 const icon = ico([16, 24, 32, 48, 64, 128, 256], size => asset(`icons/${size}.png`));
-for (const name of ['mailspring-square.ico', 'mailspring.ico']) write('app/build/resources/win/' + name, icon);
+for (const name of ['HOSTSTORM-Mail.ico', 'mailspring-square.ico', 'mailspring.ico']) write('app/build/resources/win/' + name, icon);
 write('app/static/images/mailspring.png', asset('icons/256.png'));
 write('app/static/images/hoststorm-wordmark.png', asset('hoststorm-wordmark.png'));
 write('app/build/resources/win/loading.gif', asset('hoststorm-loading.gif'));
@@ -44,3 +44,4 @@ for (const [state, variant] of [['Zero', 'zero'], ['Full', null], ['Full-UnreadI
   }
 }
 console.log('HOSTSTORM company logo, Windows icons and notification tray assets generated.');
+

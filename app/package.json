@@ -2,7 +2,7 @@
   "name": "hoststorm-mail",
   "productName": "HOSTSTORM Mail",
   "desktopName": "HOSTSTORM-Mail.desktop",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "repository": {
     "type": "git",
     "url": "https://github.com/danilostorm/HOSTSTORM-Mail.git"
@@ -89,3 +89,4 @@
   },
   "homepage": "https://hoststorm.com.br"
 }
+

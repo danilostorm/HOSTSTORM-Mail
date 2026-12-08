@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: '22'
       - name: Test domain discovery
-        run: node --test hoststorm-tests/discovery.test.js
+        run: node --test hoststorm-tests/discovery.test.js hoststorm-tests/windows-branding.test.cjs
       - name: Generate HOSTSTORM icons
         run: node scripts/hoststorm-brand.js
       - name: Install build dependencies on disposable runner
@@ -75,3 +75,4 @@ jobs:
           path: |
             app/dist/HOSTSTORM-Mail-Portable.zip
             app/dist/SHA256SUMS.txt
+

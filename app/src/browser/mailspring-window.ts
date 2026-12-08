@@ -139,9 +139,13 @@ export default class MailspringWindow extends EventEmitter {
       browserWindowOptions.webPreferences.backgroundThrottling = false;
     }
 
-    // Don't set icon on Windows so the exe's ico will be used as window and
-    // taskbar's icon. See https://github.com/atom/atom/issues/4811 for more.
-    if (process.platform === 'linux') {
+    // Set the Windows HWND icon explicitly; Explorer can retain an old EXE icon.
+    if (process.platform === 'win32') {
+      const icon = path.join(path.dirname(this.resourcePath), 'HOSTSTORM-Mail.ico');
+      browserWindowOptions.icon = fs.existsSync(icon)
+        ? icon
+        : path.join(this.resourcePath, 'static', 'images', 'mailspring.png');
+    } else if (process.platform === 'linux') {
       if (!WindowIconPath) {
         WindowIconPath = getFirstExistingPath(
           XDG_DATA_PATHS,
@@ -561,4 +565,5 @@ export default class MailspringWindow extends EventEmitter {
     this.browserWindow.webContents.toggleDevTools();
   }
 }
+
 

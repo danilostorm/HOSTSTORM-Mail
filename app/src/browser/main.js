@@ -318,6 +318,7 @@ const start = () => {
     const WindowsUpdater = require('./windows-updater');
     if (WindowsUpdater.existsSync()) {
       WindowsUpdater.registerAppUserModelId();
+      WindowsUpdater.refreshBrandShortcuts();
       // Register mailto: protocol without elevation or setting as default
       WindowsUpdater.createRegistryEntries(
         { allowEscalation: false, registerDefaultIfPossible: false },
@@ -439,3 +440,4 @@ const start = () => {
 };
 
 start();
+

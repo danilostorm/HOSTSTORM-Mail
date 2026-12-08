@@ -200,7 +200,7 @@ exports.existsSync = () => fs.existsSync(updateDotExe);
 function registerAppUserModelId(callback) {
   const aumid = 'com.squirrel.HOSTSTORMMail.HOSTSTORM-Mail';
   const displayName = 'HOSTSTORM Mail';
-  const iconPath = path.join(appFolder, 'resources', 'mailspring-square.ico');
+  const iconPath = path.join(appFolder, 'resources', 'HOSTSTORM-Mail.ico');
 
   let regPath = 'reg.exe';
   if (process.env.SystemRoot) {
@@ -237,6 +237,40 @@ function registerAppUserModelId(callback) {
 }
 
 exports.registerAppUserModelId = registerAppUserModelId;
+
+// Refresh only this app's existing shortcuts; preserve custom launch arguments.
+// Run after normal startup as Squirrel may finish writing links after its hooks.
+exports.refreshBrandShortcuts = () => {
+  const icon = path.join(appFolder, 'resources', 'HOSTSTORM-Mail.ico');
+  if (!fs.existsSync(icon)) return;
+  const candidates = [];
+  if (process.env.APPDATA) {
+    candidates.push(path.join(process.env.APPDATA, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'HOSTSTORM Mail.lnk'));
+    const pinned = path.join(process.env.APPDATA, 'Microsoft', 'Internet Explorer', 'Quick Launch', 'User Pinned', 'TaskBar');
+    if (fs.existsSync(pinned)) {
+      for (const name of fs.readdirSync(pinned)) {
+        if (name.toLowerCase().endsWith('.lnk')) candidates.push(path.join(pinned, name));
+      }
+    }
+  }
+  if (process.env.USERPROFILE) candidates.push(path.join(process.env.USERPROFILE, 'Desktop', 'HOSTSTORM Mail.lnk'));
+  const ownedTargets = [process.execPath, updateDotExe, path.join(rootAppDataFolder, 'HOSTSTORM-Mail.exe')]
+    .map(target => path.normalize(target).toLowerCase());
+  for (const shortcut of candidates) {
+    if (!fs.existsSync(shortcut)) continue;
+    try {
+      const existing = shell.readShortcutLink(shortcut);
+      if (!ownedTargets.includes(path.normalize(existing.target).toLowerCase())) continue;
+      shell.writeShortcutLink(shortcut, 'update', {
+        ...existing, icon, iconIndex: 0,
+        appUserModelId: 'com.squirrel.HOSTSTORMMail.HOSTSTORM-Mail',
+      });
+    } catch (error) {
+      console.warn('Could not refresh HOSTSTORM shortcut icon:', error.message);
+    }
+  }
+};
+
 
 // Copy Start Menu tile visual elements (icon PNGs + manifest XML) from the
 // current app-x.x.x/resources directory to the root install directory so
@@ -304,7 +338,7 @@ exports.handleSquirrelInstall = (app) => {
     'Desktop',
     'HOSTSTORM Mail.lnk'
   );
-  const iconPath = path.join(appFolder, 'resources', 'mailspring-square.ico');
+  const iconPath = path.join(appFolder, 'resources', 'HOSTSTORM-Mail.ico');
 
   const shortcutOptions = {
     target: updateDotExe,
@@ -420,3 +454,4 @@ exports.handleSquirrelUninstall = (app) => {
   // Exit immediately
   app.quit();
 };
+
