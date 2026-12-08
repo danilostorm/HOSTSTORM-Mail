@@ -1,4 +1,4 @@
-HOSTSTORM Mail 1.0.0 — modified version of Mailspring 1.26.2.
+HOSTSTORM Mail 1.0.1 — modified version of Mailspring 1.26.2.
 Modifications: HOSTSTORM, 8 December 2026.
 Upstream source: https://github.com/Foundry376/Mailspring/tree/1.26.2
 Source of this version, including build scripts:
@@ -18,3 +18,7 @@ HOSTSTORM discovery uses DNS MX and, if necessary, sends only the email
 DOMAIN to the public HOSTSTORM configuration endpoint, never a password.
 SMTP uses each mailbox's own password, never the global Brevo key.
 No upstream automatic updates or crash/diagnostic uploads are enabled.
+
+Company logo supplied by HOSTSTORM; app icon adapted from that logo.
+The legacy Mailspring IMAP helper folder is displayed as HOSTSTORM without
+renaming existing server folders or moving any email.

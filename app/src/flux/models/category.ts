@@ -77,13 +77,18 @@ export class Category extends Model {
   get displayName() {
     const decoded = imapUtf7.decode(this.path) as string;
 
-    for (const prefix of ['INBOX', '[Gmail]', '[Mailspring]']) {
+    // Display alias only: retain existing IMAP paths and their messages.
+    if (decoded === 'Mailspring' || decoded === '[Mailspring]') return 'HOSTSTORM';
+
+    for (const prefix of ['INBOX', '[Gmail]', '[Mailspring]', '[HOSTSTORM]']) {
       if (decoded.startsWith(prefix) && decoded.length > prefix.length + 1) {
         return decoded.substr(prefix.length + 1); // + delimiter
       }
     }
-    if (decoded.startsWith('Mailspring/') || decoded.startsWith('Mailspring.')) {
-      return decoded.substr(11);
+    for (const prefix of ['Mailspring', 'HOSTSTORM']) {
+      if (decoded.startsWith(prefix + '/') || decoded.startsWith(prefix + '.')) {
+        return decoded.substr(prefix.length + 1);
+      }
     }
     if (decoded === 'INBOX') {
       return 'Inbox';
@@ -193,3 +198,4 @@ export class Category extends Model {
     return ['all', 'archive'].includes(this.role);
   }
 }
+

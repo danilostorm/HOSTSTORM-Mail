@@ -5,7 +5,7 @@ const AccountProviders = [
     provider: 'hoststorm', displayName: 'HOSTSTORM', displayNameShort: 'HOSTSTORM',
     icon: 'ic-settings-account-hoststorm.png', headerIcon: 'setup-icon-provider-hoststorm.png',
     note: <span>Digite seu e-mail e a senha da caixa. Identificamos o servidor HOSTSTORM automaticamente, com conexão segura.</span>,
-    color: '#8275f1',
+    color: '#259fd9',
   },
   {
     provider: 'gmail',

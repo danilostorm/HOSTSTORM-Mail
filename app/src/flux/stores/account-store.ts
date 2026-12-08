@@ -81,7 +81,8 @@ class _AccountStore extends MailspringStore {
       this._caches = {};
       this._version = AppEnv.config.get(configVersionKey) || 0;
       this._accounts = [];
-      this._containerFolderDefault = AppEnv.config.get(configСontainerFolderDefaultKey) || '';
+      const configuredContainer = AppEnv.config.get(configСontainerFolderDefaultKey);
+      this._containerFolderDefault = typeof configuredContainer === 'string' ? configuredContainer : 'HOSTSTORM';
       for (const json of AppEnv.config.get(configAccountsKey) || []) {
         this._accounts.push(new Account({}).fromJSON(json));
       }
@@ -345,3 +346,4 @@ class _AccountStore extends MailspringStore {
 }
 
 export const AccountStore = new _AccountStore();
+

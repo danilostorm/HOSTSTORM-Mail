@@ -27,3 +27,9 @@ O script padrão do upstream baixa o Mailsync Windows correspondente ao submódu
 O workflow **HOSTSTORM Mail Windows** compila num runner descartável, com token somente de leitura, sem credenciais da hospedagem. Testa a descoberta e a inicialização real do app empacotado e produz instalador, ZIP portátil, screenshot e hashes SHA-256. O instalador inicial não possui certificado comercial de assinatura de código; uma assinatura válida poderá ser configurada para distribuição posterior. O workflow não publica uma release automaticamente.
 
 Código original e créditos: [Mailspring](https://github.com/Foundry376/Mailspring) e [Mailspring-Sync](https://github.com/Foundry376/Mailspring-Sync). GNU GPLv3.
+
+## Identidade visual 1.0.1
+
+Logomarca fornecida pela HOSTSTORM, com emblema adaptado para os ícones de aplicativo, instalador e área de notificações. Os tamanhos em `branding/icons` e `branding/tray` são variantes de exportação da mesma marca; `scripts/hoststorm-brand.js` monta os PNGs e ICOs sem dependências extras. As notificações mantêm indicadores distintos para mensagens não lidas e novas.
+
+O título principal e o título de leitura usam HOSTSTORM Mail. A pasta auxiliar legada é exibida como HOSTSTORM, preservando o caminho IMAP e as mensagens existentes. Novas contas HOSTSTORM usam a pasta auxiliar HOSTSTORM. Avisos de licença e nomes dos serviços externos dos autores originais permanecem identificados corretamente.

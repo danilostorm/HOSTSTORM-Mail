@@ -143,7 +143,7 @@ export default class ApplicationMenu {
   extendTemplateWithVersion(template: any[]) {
     const item = this.flattenMenuTemplate(template).find(({ label }) => label === 'VERSION');
     if (item) {
-      item.label = `Version ${this.version}`;
+      item.label = `HOSTSTORM Mail ${this.version}`;
     }
   }
 
@@ -341,3 +341,4 @@ export default class ApplicationMenu {
     return keys.join('+');
   }
 }
+

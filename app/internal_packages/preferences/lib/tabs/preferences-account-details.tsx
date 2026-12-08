@@ -209,7 +209,7 @@ class PreferencesAccountDetails extends Component<
     try {
       const logs = await AppEnv.mailsyncBridge.tailClientLog(id);
       const result = [
-        `Mailspring Version: ${AppEnv.getVersion()}`,
+        `HOSTSTORM Mail Version: ${AppEnv.getVersion()}`,
         `Platform: ${process.platform}`,
         `Account State: ${syncState}`,
         `Account Provider: ${provider}`,
@@ -410,3 +410,4 @@ class PreferencesAccountDetails extends Component<
 }
 
 export default PreferencesAccountDetails;
+

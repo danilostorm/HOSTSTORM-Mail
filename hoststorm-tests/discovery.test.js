@@ -7,6 +7,7 @@ test('HOSTSTORM MX yields TLS settings and full email login without sending mail
  assert.equal(result.smtp_port,587);assert.equal(result.imap_port,993);assert.equal(result.imap_username,'contato@hoststorm.net');
  assert.equal(result.smtp_verification,'login');assert.equal(result.imap_allow_insecure_ssl,false);
  assert.equal(result.smtp_allow_insecure_ssl,false);assert.ok(!('password' in result));
+ assert.equal(result.container_folder,'HOSTSTORM');
 });
 test('central discovery sends domain only and accepts no attacker server',async()=>{
  const result=await discoverHoststormSettings('private-person@customer.test',{resolveMx:async()=>[],readConfiguration:async domain=>{assert.equal(domain,'customer.test');return config(domain)}});

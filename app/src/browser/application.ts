@@ -465,17 +465,17 @@ export default class Application extends EventEmitter {
     });
 
     this.on('application:view-help', () => {
-      const helpUrl = 'https://getmailspring.com/docs/';
+      const helpUrl = 'https://github.com/danilostorm/HOSTSTORM-Mail#readme';
       shell.openExternal(helpUrl);
     });
 
     this.on('application:view-getting-started', () => {
-      const helpUrl = 'https://community.getmailspring.com/pub/quick-start-guide';
+      const helpUrl = 'https://github.com/danilostorm/HOSTSTORM-Mail#compilar-e-testar';
       shell.openExternal(helpUrl);
     });
 
     this.on('application:view-community', () => {
-      const helpUrl = 'https://community.getmailspring.com/';
+      const helpUrl = 'https://github.com/danilostorm/HOSTSTORM-Mail/issues';
       shell.openExternal(helpUrl);
     });
 
@@ -1113,3 +1113,4 @@ export default class Application extends EventEmitter {
     this.windowManager.ensureWindow(WindowManager.SPEC_WINDOW, specWindowOptions);
   }
 }
+

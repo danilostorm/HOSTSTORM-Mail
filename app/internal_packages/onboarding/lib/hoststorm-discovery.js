@@ -12,7 +12,7 @@ function settingsFor(email) {
     imap_security: 'SSL / TLS', imap_allow_insecure_ssl: false,
     smtp_host: HOST, smtp_port: 587, smtp_username: email,
     smtp_security: 'STARTTLS', smtp_allow_insecure_ssl: false,
-    smtp_verification: 'login', container_folder: '',
+    smtp_verification: 'login', container_folder: 'HOSTSTORM',
   };
 }
 
